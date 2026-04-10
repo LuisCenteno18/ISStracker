@@ -1,0 +1,320 @@
+:root {
+    --primary-color: #1a1a2e;
+    --secondary-color: #16213e;
+    --accent-color: #e94560;
+    --success-color: #00d4ff;
+    --text-color: #ffffff;
+    --border-color: #404060;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--primary-color);
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #0f3460 0%, #16213e 100%);
+    padding: 20px 30px;
+    border-bottom: 2px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(233, 69, 96, 0.2);
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--success-color);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.header-info {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    color: #b0b0cc;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator.connected {
+    color: var(--success-color);
+}
+
+.status-indicator.connected::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.panel {
+    background: var(--secondary-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--success-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+/* Map Panel */
+.map-panel {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+#map {
+    flex: 1;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border-color);
+}
+
+.map-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item label {
+    font-size: 12px;
+    color: #b0b0cc;
+    text-transform: uppercase;
+}
+
+.info-item span {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--success-color);
+    font-family: 'Courier New', monospace;
+}
+
+/* Right Column */
+.right-column {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: auto;
+}
+
+/* Orbital Parameters */
+.orbital-panel {
+    flex: 0.5;
+}
+
+.parameter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.parameter {
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.parameter label {
+    display: block;
+    font-size: 12px;
+    color: #b0b0cc;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.parameter .value {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--success-color);
+    font-family: 'Courier New', monospace;
+}
+
+/* Crew Panel */
+.crew-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.crew-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.crew-member {
+    background: rgba(233, 69, 96, 0.05);
+    border-left: 4px solid var(--accent-color);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(233, 69, 96, 0.2);
+    transition: all 0.3s ease;
+}
+
+.crew-member:hover {
+    background: rgba(233, 69, 96, 0.1);
+    transform: translateX(4px);
+}
+
+.crew-member .name {
+    font-weight: bold;
+    color: var(--success-color);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.crew-member .role {
+    font-size: 12px;
+    color: #b0b0cc;
+    margin-bottom: 4px;
+}
+
+.crew-member .country {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--success-color);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #b0b0cc;
+    font-style: italic;
+}
+
+/* Footer */
+.footer {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--border-color);
+    padding: 12px 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #b0b0cc;
+}
+
+/* Scrollbar Styling */
+.panel::-webkit-scrollbar,
+.crew-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.panel::-webkit-scrollbar-track,
+.crew-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.panel::-webkit-scrollbar-thumb,
+.crew-list::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+.panel::-webkit-scrollbar-thumb:hover,
+.crew-list::-webkit-scrollbar-thumb:hover {
+    background: var(--success-color);
+}
+
+/* Leaflet Overrides */
+.leaflet-bottom,
+.leaflet-top {
+    z-index: 1000;
+}
+
+.leaflet-control {
+    background: var(--secondary-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+}
+
+.leaflet-control-attribution {
+    background: rgba(0, 0, 0, 0.5) !important;
+    color: #b0b0cc !important;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .map-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .parameter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .right-column {
+        flex-direction: row;
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISS Mission Operations Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛰️ ISS Mission Operations Dashboard</h1>
+            <div class="header-info">
+                <span class="status-indicator" id="status">● Connecting...</span>
+                <span class="last-update" id="lastUpdate">Last update: --:--:--</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Map -->
+            <div class="panel map-panel">
+                <h2>Live ISS Position</h2>
+                <div id="map"></div>
+                <div class="map-info">
+                    <div class="info-item">
+                        <label>Latitude:</label>
+                        <span id="latitude">--</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Longitude:</label>
+                        <span id="longitude">--</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Footprint Radius:</label>
+                        <span id="footprint">-- km</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Data -->
+            <div class="right-column">
+                <!-- Orbital Parameters -->
+                <div class="panel orbital-panel">
+                    <h2>Orbital Parameters</h2>
+                    <div class="parameter-grid">
+                        <div class="parameter">
+                            <label>Altitude</label>
+                            <div class="value" id="altitude">-- km</div>
+                        </div>
+                        <div class="parameter">
+                            <label>Velocity</label>
+                            <div class="value" id="velocity">-- km/s</div>
+                        </div>
+                        <div class="parameter">
+                            <label>Orbit Period</label>
+                            <div class="value" id="orbitPeriod">-- min</div>
+                        </div>
+                        <div class="parameter">
+                            <label>Sunrise/Sunset</label>
+                            <div class="value" id="sunriseSunset">-- / --</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crew Manifest -->
+                <div class="panel crew-panel">
+                    <h2>Current Crew Manifest</h2>
+                    <div id="crewList" class="crew-list">
+                        <div class="loading">Loading crew data...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data sources: Open Notify ISS Location API • NASA Crew Data • Updates every 5 seconds</p>
+        </footer>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
